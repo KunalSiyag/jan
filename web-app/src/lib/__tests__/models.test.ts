@@ -375,6 +375,18 @@ describe('getModelCapabilities', () => {
     expect(capabilities).toEqual([ModelCapabilities.COMPLETION])
   })
 
+  it('reads GMI Cloud capabilities from the built-in model list', () => {
+    expect(defaultModel('gmi')).toBe('deepseek-ai/DeepSeek-V4-Flash')
+    expect(
+      getModelCapabilities('gmi', 'deepseek-ai/DeepSeek-V4-Flash')
+    ).toEqual([ModelCapabilities.COMPLETION, ModelCapabilities.TOOLS])
+    expect(getModelCapabilities('gmi', 'MiniMaxAI/MiniMax-M3')).toEqual([
+      ModelCapabilities.COMPLETION,
+      ModelCapabilities.TOOLS,
+      ModelCapabilities.VISION,
+    ])
+  })
+
   it('handles model that supports tools but not vision', () => {
     const capabilities = getModelCapabilities('mistral', 'mistral-large-2411')
     expect(capabilities).toContain(ModelCapabilities.COMPLETION)

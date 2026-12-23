@@ -81,6 +81,11 @@ const NVIDIA: ProviderCaps = {
   maybe: new Set(['top_k']),
 }
 
+const GMI: ProviderCaps = {
+  supported: set('top_k'),
+  maybe: new Set(['penalties']),
+}
+
 const AZURE: ProviderCaps = {
   supported: set('penalties', 'json_schema'),
   maybe: new Set(),
@@ -158,6 +163,7 @@ const BUILTIN_CAPS: Record<string, ProviderCaps> = {
   xai: XAI,
   huggingface: HUGGINGFACE,
   nvidia: NVIDIA,
+  gmi: GMI,
   minimax: MINIMAX,
   llamacpp: LLAMACPP,
   mlx: MLX,

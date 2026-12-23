@@ -135,6 +135,15 @@ export const providerModels = {
     supportsToolCalls: true,
     supportsN: true,
   },
+  gmi: {
+    models: ['deepseek-ai/DeepSeek-V4-Flash', 'deepseek-ai/DeepSeek-V4-Pro', 'Qwen/Qwen3.8-Flash', 'moonshotai/Kimi-K2.6', 'zai-org/GLM-5.2-FP8', 'MiniMaxAI/MiniMax-M3'],
+    supportsCompletion: true,
+    supportsStreaming: ['deepseek-ai/DeepSeek-V4-Flash', 'deepseek-ai/DeepSeek-V4-Pro', 'Qwen/Qwen3.8-Flash', 'moonshotai/Kimi-K2.6', 'zai-org/GLM-5.2-FP8', 'MiniMaxAI/MiniMax-M3'],
+    supportsJSON: [],
+    supportsImages: ['Qwen/Qwen3.8-Flash', 'MiniMaxAI/MiniMax-M3'],
+    supportsToolCalls: ['deepseek-ai/DeepSeek-V4-Flash', 'deepseek-ai/DeepSeek-V4-Pro', 'Qwen/Qwen3.8-Flash', 'moonshotai/Kimi-K2.6', 'zai-org/GLM-5.2-FP8', 'MiniMaxAI/MiniMax-M3'],
+    supportsN: true,
+  },
   'openai-compatible': {
     models: true,
     supportsCompletion: true,

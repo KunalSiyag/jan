@@ -399,4 +399,74 @@ export const predefinedProviders = [
     ],
     models: [],
   },
+  {
+    active: true,
+    api_key: '',
+    base_url: 'https://api.gmi-serving.com/v1',
+    explore_models_url: 'https://www.gmicloud.ai/en/models/maas',
+    provider: 'gmi',
+    settings: [
+      {
+        key: 'api-key',
+        title: 'API Key',
+        description:
+          "The GMI Cloud API uses API keys for authentication. Visit your [API Keys](https://console.gmicloud.ai/user-setting/api-keys) page to retrieve the API key you'll use in your requests.",
+        controller_type: 'input',
+        controller_props: {
+          placeholder: 'Insert API Key',
+          value: '',
+          type: 'password',
+          input_actions: ['unobscure', 'copy'],
+        },
+      },
+    ],
+    models: [
+      {
+        id: 'deepseek-ai/DeepSeek-V4-Flash',
+        name: 'DeepSeek-V4-Flash',
+        version: '1.0',
+        description:
+          'Fast, low-cost DeepSeek V4 model with a 1M-token context window.',
+        capabilities: ['completion', 'tools'],
+      },
+      {
+        id: 'deepseek-ai/DeepSeek-V4-Pro',
+        name: 'DeepSeek-V4-Pro',
+        version: '1.0',
+        description:
+          'Flagship DeepSeek V4 model with a 1M-token context window.',
+        capabilities: ['completion', 'tools'],
+      },
+      {
+        id: 'Qwen/Qwen3.8-Flash',
+        name: 'Qwen3.8-Flash',
+        version: '1.0',
+        description:
+          'Fast Qwen model with image input and a 1M-token context window.',
+        capabilities: ['completion', 'tools', 'vision'],
+      },
+      {
+        id: 'moonshotai/Kimi-K2.6',
+        name: 'Kimi-K2.6',
+        version: '1.0',
+        description: 'Moonshot AI Kimi K2.6 with a 64K-token context window.',
+        capabilities: ['completion', 'tools'],
+      },
+      {
+        id: 'zai-org/GLM-5.2-FP8',
+        name: 'GLM-5.2-FP8',
+        version: '1.0',
+        description: 'Z.ai GLM-5.2 (FP8) with a 1M-token context window.',
+        capabilities: ['completion', 'tools'],
+      },
+      {
+        id: 'MiniMaxAI/MiniMax-M3',
+        name: 'MiniMax-M3',
+        version: '1.0',
+        description:
+          'MiniMax M3 with image input and a 1M-token context window.',
+        capabilities: ['completion', 'tools', 'vision'],
+      },
+    ],
+  },
 ]

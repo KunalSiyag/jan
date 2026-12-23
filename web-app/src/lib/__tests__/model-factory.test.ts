@@ -12,6 +12,7 @@ import { i18n } from '@/i18n/react-i18next-compat'
 import { PermissionDispatcher } from '@/lib/extensions/dispatcher'
 import { createProviderFetch } from '@/lib/extensions/http'
 import { fakeHttp, redirectTo } from '@/lib/extensions/__tests__/fake-http'
+import { predefinedProviders } from '@/constants/providers'
 
 const mockGlobalFetch = vi.fn()
 
@@ -195,6 +196,44 @@ describe('ModelFactory', () => {
       const model = await ModelFactory.createModel('MiniMax-M2.7', provider)
       expect(model).toBeDefined()
       expect(model.type).toBe('openai-compatible')
+    })
+
+    it('should create an OpenAI-compatible model for the built-in gmi provider', async () => {
+      const gmi = predefinedProviders.find((p) => p.provider === 'gmi')
+      expect(gmi?.base_url).toBe('https://api.gmi-serving.com/v1')
+      const provider = { ...gmi, api_key: 'test-api-key' } as ProviderObject
+
+      const model = await ModelFactory.createModel(
+        'deepseek-ai/DeepSeek-V4-Flash',
+        provider,
+        { temperature: 0.6, top_k: 40, frequency_penalty: 0.2, min_p: 0.05 }
+      )
+      expect(model.type).toBe('openai-compatible')
+
+      const config = mockedCreateOpenAICompatible.mock.calls[0][0]
+      expect(config.name).toBe('gmi')
+      expect(config.baseURL).toBe('https://api.gmi-serving.com/v1')
+      expect(config.headers).toMatchObject({
+        Authorization: 'Bearer test-api-key',
+      })
+
+      await config.fetch!('https://api.gmi-serving.com/v1/chat/completions', {
+        method: 'POST',
+        body: JSON.stringify({
+          model: 'deepseek-ai/DeepSeek-V4-Flash',
+          messages: [],
+        }),
+      })
+      const [url, init] = mockGlobalFetch.mock.calls[0]
+      expect(url).toBe('https://api.gmi-serving.com/v1/chat/completions')
+      const sent = JSON.parse(init.body)
+      expect(sent).toMatchObject({
+        model: 'deepseek-ai/DeepSeek-V4-Flash',
+        temperature: 0.6,
+        top_k: 40,
+        frequency_penalty: 0.2,
+      })
+      expect(sent.min_p).toBeUndefined()
     })
 
     it('should handle custom headers for OpenAI-compatible providers', async () => {
